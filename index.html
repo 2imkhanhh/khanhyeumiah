@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu Học Tập - Các Cuộc Phát Kiến Địa Lí (Lịch sử lớp 7)</title>
+  <style>
+    :root {
+      --bg-page: #f4efe6;
+      --toolbar-bg: #fffdf9;
+      --border-warm: #d8c3a5;
+      --accent: #1d4e89;
+      --accent-hover: #153b68;
+      --danger: #b42318;
+      --text-main: #2c221a;
+      --text-muted: #6b5b4b;
+      --shadow-soft: 0 8px 28px rgba(44, 34, 26, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #faf6ee 0%, var(--bg-page) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Control Toolbar */
+    .toolbar {
+      width: 100%;
+      max-width: 1200px;
+      background: var(--toolbar-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 16px rgba(44, 34, 26, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-warm);
+      margin: 0 2px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #d2bfa3;
+      background: #fff;
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f7f0e4;
+      border-color: #b79a72;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #f3c5c0;
+      background: #fff8f7;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #feeceb;
+      border-color: #e49790;
+    }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #cbb595;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .color-dot:hover {
+      transform: scale(1.1);
+    }
+
+    .color-dot.active {
+      box-shadow: 0 0 0 2.5px var(--text-main);
+      transform: scale(1.12);
+    }
+
+    .size-select {
+      border: 1px solid #d2bfa3;
+      background: #fff;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #d2bfa3;
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-pill input {
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Worksheet Container */
+    .sheet-stage {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sheet-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1491 / 1055;
+      container-type: inline-size;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: #fdf5ea;
+      user-select: none;
+    }
+
+    .sheet-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 1. Character Image Upload Zone */
+    .photo-zone {
+      position: absolute;
+      left: 4.5%;
+      top: 26.8%;
+      width: 13.3%;
+      height: 25.2%;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      border: 2px dashed rgba(139, 90, 43, 0.3);
+      background: rgba(255, 250, 240, 0.25);
+    }
+
+    .photo-zone.drag-over {
+      border-color: var(--accent);
+      background: rgba(29, 78, 137, 0.12);
+    }
+
+    .photo-zone.has-image {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .photo-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: none;
+      border-radius: 10px;
+    }
+
+    .photo-zone.has-image .photo-preview {
+      display: block;
+    }
+
+    .upload-prompt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6cqw;
+      padding: 0.8cqw;
+      text-align: center;
+    }
+
+    .photo-zone.has-image .upload-prompt {
+      display: none;
+    }
+
+    .upload-btn {
+      appearance: none;
+      border: 1.5px solid #9b6b32;
+      background: linear-gradient(180deg, #fff8e7 0%, #f5dfaf 100%);
+      color: #4b2c0d;
+      font-family: inherit;
+      font-size: 1.05cqw;
+      font-weight: 700;
+      padding: 0.55cqw 0.95cqw;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4cqw;
+      box-shadow: 0 2px 6px rgba(75, 44, 13, 0.18);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .upload-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.97);
+    }
+
+    .upload-hint {
+      font-size: 0.82cqw;
+      color: #6e5235;
+      line-height: 1.3;
+    }
+
+    .photo-actions {
+      position: absolute;
+      bottom: 0.5cqw;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      gap: 0.35cqw;
+      background: rgba(28, 22, 17, 0.72);
+      padding: 0.3cqw 0.45cqw;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-zone.has-image:hover .photo-actions,
+    .photo-zone.has-image:focus-within .photo-actions {
+      display: flex;
+    }
+
+    .photo-mini-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 0.82cqw;
+      font-weight: 600;
+      padding: 0.2cqw 0.5cqw;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .photo-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .photo-mini-btn.remove:hover {
+      background: rgba(217, 45, 32, 0.8);
+    }
+
+    /* 2. Text Inputs / Textareas */
+    .field-input {
+      position: absolute;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      resize: none;
+      outline: none;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: #1f1914;
+      user-select: text;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      overflow-y: auto;
+    }
+
+    .field-input::placeholder {
+      color: rgba(110, 82, 53, 0.48);
+      font-style: italic;
+    }
+
+    .field-input:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(155, 107, 50, 0.3);
+    }
+
+    .field-input:focus {
+      background: rgba(255, 255, 255, 0.55);
+      border-color: rgba(29, 78, 137, 0.65);
+    }
+
+    /* Tên cuộc phát kiến */
+    .field-name {
+      left: 23.2%;
+      top: 28.1%;
+      width: 24.4%;
+      height: 9.5%;
+      font-size: 1.55cqw;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      padding: 1.1cqw 0.8cqw 0.5cqw;
+    }
+
+    /* Thời gian */
+    .field-time {
+      left: 28.9%;
+      top: 46.2%;
+      width: 18.7%;
+      height: 7.9%;
+      font-size: 1.45cqw;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      padding: 1.1cqw 0.6cqw 0.4cqw;
+    }
+
+    /* Ấn tượng của em về cuộc phát kiến - aligned with the 5 dotted lines */
+    .field-impression {
+      left: 7.3%;
+      top: 67.1%;
+      width: 40.4%;
+      height: 21.0%;
+      font-size: 1.32cqw;
+      line-height: 2.817cqw;
+      padding: 0.35cqw 0.55cqw;
+    }
+
+    /* Thành tựu */
+    .field-achievement {
+      left: 52.9%;
+      top: 69.5%;
+      width: 42.6%;
+      height: 17.6%;
+      font-size: 1.32cqw;
+      line-height: 1.6;
+      padding: 0.45cqw 0.65cqw;
+    }
+
+    /* 3. Route Drawing Map Canvas */
+    .map-zone {
+      position: absolute;
+      left: 51.0%;
+      top: 25.3%;
+      width: 46.3%;
+      height: 29.4%;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    #route-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .map-hint {
+      position: absolute;
+      right: 0.7cqw;
+      bottom: 0.6cqw;
+      background: rgba(255, 251, 240, 0.88);
+      border: 1px solid rgba(155, 107, 50, 0.45);
+      color: #4b2c0d;
+      font-size: 0.88cqw;
+      font-weight: 600;
+      padding: 0.25cqw 0.6cqw;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: opacity 0.2s ease;
+    }
+
+    .map-hint.hidden {
+      opacity: 0;
+    }
+
+    /* Footer note */
+    .status-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 1200px;
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #231b15;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Read-only mode (for published GitHub Pages view) */
+    body.is-readonly .edit-only,
+    body.is-readonly .upload-prompt,
+    body.is-readonly .photo-actions,
+    body.is-readonly .map-hint {
+      display: none !important;
+    }
+
+    body.is-readonly .photo-zone {
+      border-color: transparent !important;
+      background: transparent !important;
+    }
+
+    body.is-readonly .field-input {
+      pointer-events: none;
+      border-color: transparent !important;
+      background: transparent !important;
+    }
+
+    body.is-readonly .field-input::placeholder {
+      color: transparent;
+    }
+
+    body.is-readonly #route-canvas {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    /* Publish / Share Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 18, 12, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: #fffdf9;
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      border: none;
+      background: #f2eadc;
+      color: var(--text-main);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: #e5d7bf;
+    }
+
+    .modal-box {
+      background: #faf5eb;
+      border: 1px solid #e4d4bc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-box strong {
+      color: #4b2c0d;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Print Styles */
+    @page {
+      size: A4 landscape;
+      margin: 6mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+        min-height: auto;
+        display: block;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet-stage {
+        max-width: none;
+        width: 100%;
+      }
+
+      .sheet-wrapper {
+        box-shadow: none;
+        border-radius: 0;
+        width: 100%;
+        max-height: 100vh;
+      }
+
+      .photo-zone {
+        border-color: transparent !important;
+        background: transparent !important;
+      }
+
+      .field-input {
+        border-color: transparent !important;
+        background: transparent !important;
+        overflow: hidden;
+      }
+
+      .field-input::placeholder {
+        color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toolbar -->
+  <div class="toolbar no-print" role="toolbar" aria-label="Công cụ phiếu học tập">
+    <div class="toolbar-group edit-only">
+      <span class="toolbar-label">Vẽ hành trình (nét đứt):</span>
+      <button type="button" class="btn active" id="mode-free" title="Vẽ đường nét đứt tự do theo tay">
+        ✏️ Tự do
+      </button>
+      <button type="button" class="btn" id="mode-line" title="Kéo để vẽ đoạn thẳng nét đứt">
+        📏 Đoạn thẳng
+      </button>
+
+      <label class="checkbox-pill" title="Tự động vẽ mũi tên chỉ hướng ở cuối đường đi">
+        <input type="checkbox" id="toggle-arrow" checked />
+        Mũi tên
+      </label>
+
+      <div class="divider"></div>
+
+      <button type="button" class="color-dot active" data-color="#d92d20" style="background:#d92d20" title="Màu đỏ"></button>
+      <button type="button" class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8" title="Màu xanh dương"></button>
+      <button type="button" class="color-dot" data-color="#15803d" style="background:#15803d" title="Màu xanh lá"></button>
+      <button type="button" class="color-dot" data-color="#4a2511" style="background:#4a2511" title="Màu nâu đậm"></button>
+
+      <select id="stroke-width" class="size-select" title="Độ dày nét đứt">
+        <option value="4">Nét mảnh</option>
+        <option value="6" selected>Nét vừa</option>
+        <option value="9">Nét đậm</option>
+      </select>
+
+      <button type="button" class="btn" id="undo-btn" title="Hoàn tác nét vừa vẽ (Ctrl+Z)" disabled>
+        ↩️ Hoàn tác
+      </button>
+      <button type="button" class="btn" id="clear-map-btn" title="Xóa toàn bộ hành trình trên bản đồ" disabled>
+        🧹 Xóa bản đồ
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="btn edit-only" id="publish-btn" title="Lưu nét vẽ & nội dung để đăng lên GitHub Pages cho người khác xem">
+        🌐 Lưu lên Web
+      </button>
+      <button type="button" class="btn btn-primary" id="export-png-btn" title="Tải phiếu học tập thành ảnh PNG">
+        🖼️ Tải ảnh PNG
+      </button>
+      <button type="button" class="btn" id="print-btn" title="In phiếu hoặc lưu dưới dạng PDF">
+        🖨️ In / Lưu PDF
+      </button>
+      <button type="button" class="btn btn-danger edit-only" id="reset-all-btn" title="Xóa hết nội dung để làm phiếu mới">
+        🗑️ Làm lại
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Worksheet -->
+  <main class="sheet-stage">
+    <div class="sheet-wrapper" id="sheet-wrapper">
+      <img src="pic.jpg" alt="Phiếu học tập: Các cuộc phát kiến địa lí - Lịch sử lớp 7" class="sheet-bg" id="sheet-bg" draggable="false" />
+
+      <!-- 1. Upload Character Photo -->
+      <div class="photo-zone" id="photo-zone">
+        <img id="char-preview" class="photo-preview" alt="Ảnh nhân vật" />
+        <input type="file" id="char-file-input" accept="image/*" hidden />
+
+        <div class="upload-prompt no-print">
+          <button type="button" class="upload-btn" id="upload-btn">
+            📷 Tải ảnh lên
+          </button>
+          <span class="upload-hint">hoặc kéo thả ảnh vào đây</span>
+        </div>
+
+        <div class="photo-actions no-print">
+          <button type="button" class="photo-mini-btn" id="change-photo-btn">Đổi ảnh</button>
+          <button type="button" class="photo-mini-btn remove" id="remove-photo-btn">Xóa</button>
+        </div>
+      </div>
+
+      <!-- 2. Tên cuộc phát kiến -->
+      <textarea
+        id="field-name"
+        class="field-input field-name"
+        placeholder="Nhập tên cuộc phát kiến..."
+        aria-label="Tên cuộc phát kiến"
+      ></textarea>
+
+      <!-- 3. Thời gian -->
+      <textarea
+        id="field-time"
+        class="field-input field-time"
+        placeholder="Nhập thời gian..."
+        aria-label="Thời gian"
+      ></textarea>
+
+      <!-- 4. Hành trình (Dashed Line Drawing Canvas) -->
+      <div class="map-zone" id="map-zone">
+        <canvas id="route-canvas" width="1380" height="620" aria-label="Bản đồ vẽ hành trình nét đứt"></canvas>
+        <div class="map-hint no-print" id="map-hint">Kéo chuột để vẽ hành trình nét đứt</div>
+      </div>
+
+      <!-- 5. Ấn tượng của em về cuộc phát kiến -->
+      <textarea
+        id="field-impression"
+        class="field-input field-impression"
+        placeholder="Viết ấn tượng của em về cuộc phát kiến..."
+        aria-label="Ấn tượng của em về cuộc phát kiến"
+      ></textarea>
+
+      <!-- 6. Thành tựu -->
+      <textarea
+        id="field-achievement"
+        class="field-input field-achievement"
+        placeholder="Nhập các thành tựu nổi bật..."
+        aria-label="Thành tựu"
+      ></textarea>
+    </div>
+  </main>
+
+  <div class="status-note no-print">
+    Bài làm được tự động lưu trên trình duyệt. Khi hoàn thành, em có thể bấm <strong>Tải ảnh PNG</strong> hoặc <strong>In / Lưu PDF</strong> để nộp bài.
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+
+  <!-- Publish / Share Modal -->
+  <div class="modal-backdrop no-print" id="publish-modal" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="publish-modal-title">Lưu nét vẽ &amp; nội dung lên GitHub Pages</h2>
+        <button type="button" class="modal-close" id="publish-close-btn" aria-label="Đóng">✕</button>
+      </div>
+
+      <label class="checkbox-pill" style="align-self: flex-start;">
+        <input type="checkbox" id="opt-readonly" checked />
+        Chế độ chỉ xem (khóa sửa &amp; ẩn nút vẽ khi người khác mở)
+      </label>
+
+      <div class="modal-box">
+        <div><strong>Cách 1 (Khuyên dùng): Tải file <code>preset.js</code></strong></div>
+        <div>
+          Lưu toàn bộ nét vẽ hành trình, chữ viết và ảnh nhân vật. Sau khi tải về, bạn đặt file <code>preset.js</code> vào cùng thư mục với <code>index.html</code> (ghi đè file cũ) rồi đẩy lên GitHub Pages.
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="download-preset-btn">💾 Tải file preset.js</button>
+        </div>
+      </div>
+
+      <div class="modal-box">
+        <div><strong>Cách 2: Tạo link chia sẻ trực tiếp</strong></div>
+        <div>
+          Khi đã đưa trang lên GitHub Pages, bấm nút dưới để sao chép đường link có đính kèm sẵn nét vẽ và chữ viết (không bao gồm ảnh tải lên nếu ảnh quá nặng).
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="copy-share-link-btn">🔗 Sao chép link chia sẻ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="pic-data.js"></script>
+  <script src="preset.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "phieu_hoc_tap_phat_kien_dia_li_v1";
+
+      // Elements
+      const photoZone = document.getElementById("photo-zone");
+      const charFileInput = document.getElementById("char-file-input");
+      const charPreview = document.getElementById("char-preview");
+      const uploadBtn = document.getElementById("upload-btn");
+      const changePhotoBtn = document.getElementById("change-photo-btn");
+      const removePhotoBtn = document.getElementById("remove-photo-btn");
+
+      const fieldName = document.getElementById("field-name");
+      const fieldTime = document.getElementById("field-time");
+      const fieldImpression = document.getElementById("field-impression");
+      const fieldAchievement = document.getElementById("field-achievement");
+
+      const canvas = document.getElementById("route-canvas");
+      const ctx = canvas.getContext("2d");
+      const mapHint = document.getElementById("map-hint");
+
+      const modeFreeBtn = document.getElementById("mode-free");
+      const modeLineBtn = document.getElementById("mode-line");
+      const toggleArrow = document.getElementById("toggle-arrow");
+      const colorDots = document.querySelectorAll(".color-dot");
+      const strokeWidthSelect = document.getElementById("stroke-width");
+      const undoBtn = document.getElementById("undo-btn");
+      const clearMapBtn = document.getElementById("clear-map-btn");
+
+      const exportPngBtn = document.getElementById("export-png-btn");
+      const printBtn = document.getElementById("print-btn");
+      const resetAllBtn = document.getElementById("reset-all-btn");
+      const publishBtn = document.getElementById("publish-btn");
+      const publishModal = document.getElementById("publish-modal");
+      const publishCloseBtn = document.getElementById("publish-close-btn");
+      const optReadonly = document.getElementById("opt-readonly");
+      const downloadPresetBtn = document.getElementById("download-preset-btn");
+      const copyShareLinkBtn = document.getElementById("copy-share-link-btn");
+      const sheetBg = document.getElementById("sheet-bg");
+      const toastEl = document.getElementById("toast");
+
+      // State
+      let drawMode = "free"; // 'free' | 'line'
+      let currentColor = "#d92d20";
+      let currentWidth = 6;
+      let strokes = []; // { mode, color, width, arrow, points: [{x, y}] }
+      let activeStroke = null;
+      let isDrawing = false;
+      let photoDataUrl = "";
+      let isReadOnly = false;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 3500);
+      }
+
+      function encodeSharePayload(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeSharePayload(str) {
+        let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      function setReadOnlyMode(flag) {
+        isReadOnly = Boolean(flag);
+        document.body.classList.toggle("is-readonly", isReadOnly);
+        [fieldName, fieldTime, fieldImpression, fieldAchievement].forEach((el) => {
+          el.readOnly = isReadOnly;
+        });
+      }
+
+      function applyWorksheetData(data) {
+        if (!data || typeof data !== "object") return;
+        if (data.photoDataUrl) setPhoto(data.photoDataUrl, false);
+        if (typeof data.name === "string") fieldName.value = data.name;
+        if (typeof data.time === "string") fieldTime.value = data.time;
+        if (typeof data.impression === "string") fieldImpression.value = data.impression;
+        if (typeof data.achievement === "string") fieldAchievement.value = data.achievement;
+        if (Array.isArray(data.strokes)) {
+          strokes = data.strokes;
+          redrawCanvas();
+        }
+        if (data.readOnly) {
+          setReadOnlyMode(true);
+        }
+      }
+
+      function collectCurrentData(includePhoto = true) {
+        return {
+          photoDataUrl: includePhoto ? photoDataUrl : "",
+          name: fieldName.value,
+          time: fieldTime.value,
+          impression: fieldImpression.value,
+          achievement: fieldAchievement.value,
+          strokes,
+        };
+      }
+
+      // ---------- Persistence ----------
+      function saveState() {
+        if (isReadOnly) return;
+        try {
+          const payload = {
+            ...collectCurrentData(true),
+            updatedAt: Date.now(),
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore quota errors if image is huge
+        }
+      }
+
+      function loadState() {
+        // 1. URL hash (#data=...) has highest priority for shared links
+        if (window.location.hash && window.location.hash.startsWith("#data=")) {
+          try {
+            const encoded = window.location.hash.slice(6);
+            const shared = decodeSharePayload(encoded);
+            applyWorksheetData(shared);
+            return;
+          } catch (err) {
+            // Fall through to preset/localStorage
+          }
+        }
+
+        const preset = window.WORKSHEET_PRESET;
+        // 2. If published as read-only preset.js, always show the published worksheet
+        if (preset && preset.readOnly) {
+          applyWorksheetData(preset);
+          return;
+        }
+
+        // 3. Otherwise compare localStorage vs editable preset.js
+        let localData = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) localData = JSON.parse(raw);
+        } catch (err) {
+          localData = null;
+        }
+
+        if (preset && (!localData || (preset.savedAt && (localData.updatedAt || 0) < preset.savedAt))) {
+          applyWorksheetData(preset);
+          return;
+        }
+
+        if (localData) {
+          applyWorksheetData(localData);
+        }
+      }
+
+      // ---------- Character Photo Upload ----------
+      function setPhoto(dataUrl, shouldSave = true) {
+        photoDataUrl = dataUrl || "";
+        if (photoDataUrl) {
+          charPreview.src = photoDataUrl;
+          photoZone.classList.add("has-image");
+        } else {
+          charPreview.removeAttribute("src");
+          photoZone.classList.remove("has-image");
+        }
+        if (shouldSave) saveState();
+      }
+
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("Vui lòng chọn tệp hình ảnh hợp lệ.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          setPhoto(e.target.result, true);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      uploadBtn.addEventListener("click", () => charFileInput.click());
+      changePhotoBtn.addEventListener("click", () => charFileInput.click());
+      removePhotoBtn.addEventListener("click", () => {
+        charFileInput.value = "";
+        setPhoto("", true);
+      });
+
+      charFileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleImageFile(e.target.files[0]);
+        }
+      });
+
+      photoZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        photoZone.classList.add("drag-over");
+      });
+
+      photoZone.addEventListener("dragleave", () => {
+        photoZone.classList.remove("drag-over");
+      });
+
+      photoZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        photoZone.classList.remove("drag-over");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleImageFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // ---------- Text Fields ----------
+      [fieldName, fieldTime, fieldImpression, fieldAchievement].forEach((el) => {
+        el.addEventListener("input", saveState);
+      });
+
+      // ---------- Dashed Map Drawing ----------
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY,
+        };
+      }
+
+      function drawArrowhead(targetCtx, fromPt, toPt, color, width) {
+        const dx = toPt.x - fromPt.x;
+        const dy = toPt.y - fromPt.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 4) return;
+
+        const angle = Math.atan2(dy, dx);
+        const headLen = Math.max(14, width * 3.1);
+        const spread = Math.PI / 6.5;
+
+        targetCtx.save();
+        targetCtx.setLineDash([]);
+        targetCtx.fillStyle = color;
+        targetCtx.beginPath();
+        targetCtx.moveTo(toPt.x, toPt.y);
+        targetCtx.lineTo(
+          toPt.x - headLen * Math.cos(angle - spread),
+          toPt.y - headLen * Math.sin(angle - spread)
+        );
+        targetCtx.lineTo(
+          toPt.x - headLen * 0.72 * Math.cos(angle),
+          toPt.y - headLen * 0.72 * Math.sin(angle)
+        );
+        targetCtx.lineTo(
+          toPt.x - headLen * Math.cos(angle + spread),
+          toPt.y - headLen * Math.sin(angle + spread)
+        );
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.restore();
+      }
+
+      function drawStroke(targetCtx, stroke) {
+        const pts = stroke.points;
+        if (!pts || pts.length < 2) return;
+
+        targetCtx.save();
+        targetCtx.strokeStyle = stroke.color;
+        targetCtx.lineWidth = stroke.width;
+        targetCtx.lineCap = "round";
+        targetCtx.lineJoin = "round";
+        // Consistent crisp dashed pattern
+        const dash = stroke.width * 2.4;
+        const gap = stroke.width * 2.3;
+        targetCtx.setLineDash([dash, gap]);
+
+        // Soft white halo behind route for contrast on map borders/continents
+        targetCtx.shadowColor = "rgba(255, 255, 255, 0.75)";
+        targetCtx.shadowBlur = 3;
+
+        targetCtx.beginPath();
+        targetCtx.moveTo(pts[0].x, pts[0].y);
+
+        if (stroke.mode === "line" || pts.length === 2) {
+          const last = pts[pts.length - 1];
+          targetCtx.lineTo(last.x, last.y);
+        } else {
+          for (let i = 1; i < pts.length - 1; i++) {
+            const midX = (pts[i].x + pts[i + 1].x) / 2;
+            const midY = (pts[i].y + pts[i + 1].y) / 2;
+            targetCtx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+          }
+          const last = pts[pts.length - 1];
+          targetCtx.lineTo(last.x, last.y);
+        }
+
+        targetCtx.stroke();
+        targetCtx.restore();
+
+        if (stroke.arrow) {
+          const endPt = pts[pts.length - 1];
+          // Look back a few points to stabilize arrow direction against end jitter
+          let refIdx = pts.length - 2;
+          while (refIdx > 0 && Math.hypot(endPt.x - pts[refIdx].x, endPt.y - pts[refIdx].y) < 18) {
+            refIdx--;
+          }
+          drawArrowhead(targetCtx, pts[refIdx], endPt, stroke.color, stroke.width);
+        }
+      }
+
+      function redrawCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of strokes) {
+          drawStroke(ctx, s);
+        }
+        if (activeStroke) {
+          drawStroke(ctx, activeStroke);
+        }
+
+        const hasStrokes = strokes.length > 0;
+        undoBtn.disabled = !hasStrokes;
+        clearMapBtn.disabled = !hasStrokes;
+        mapHint.classList.toggle("hidden", hasStrokes || isDrawing);
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        const pt = getCanvasPoint(e);
+        isDrawing = true;
+        activeStroke = {
+          mode: drawMode,
+          color: currentColor,
+          width: currentWidth,
+          arrow: toggleArrow.checked,
+          points: [pt],
+        };
+        redrawCanvas();
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDrawing || !activeStroke) return;
+        const pt = getCanvasPoint(e);
+        if (activeStroke.mode === "line") {
+          activeStroke.points = [activeStroke.points[0], pt];
+        } else {
+          const last = activeStroke.points[activeStroke.points.length - 1];
+          if (Math.hypot(pt.x - last.x, pt.y - last.y) >= 4) {
+            activeStroke.points.push(pt);
+          }
+        }
+        redrawCanvas();
+      });
+
+      function finishStroke(e) {
+        if (!isDrawing || !activeStroke) return;
+        if (canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+        isDrawing = false;
+        if (activeStroke.points.length >= 2) {
+          const first = activeStroke.points[0];
+          const last = activeStroke.points[activeStroke.points.length - 1];
+          if (Math.hypot(last.x - first.x, last.y - first.y) >= 6 || activeStroke.points.length > 3) {
+            strokes.push(activeStroke);
+            saveState();
+          }
+        }
+        activeStroke = null;
+        redrawCanvas();
+      }
+
+      canvas.addEventListener("pointerup", finishStroke);
+      canvas.addEventListener("pointercancel", finishStroke);
+
+      // Toolbar controls for drawing
+      modeFreeBtn.addEventListener("click", () => {
+        drawMode = "free";
+        modeFreeBtn.classList.add("active");
+        modeLineBtn.classList.remove("active");
+      });
+
+      modeLineBtn.addEventListener("click", () => {
+        drawMode = "line";
+        modeLineBtn.classList.add("active");
+        modeFreeBtn.classList.remove("active");
+      });
+
+      colorDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          colorDots.forEach((d) => d.classList.remove("active"));
+          dot.classList.add("active");
+          currentColor = dot.dataset.color;
+        });
+      });
+
+      strokeWidthSelect.addEventListener("change", () => {
+        currentWidth = Number(strokeWidthSelect.value);
+      });
+
+      undoBtn.addEventListener("click", () => {
+        if (strokes.length === 0) return;
+        strokes.pop();
+        saveState();
+        redrawCanvas();
+      });
+
+      clearMapBtn.addEventListener("click", () => {
+        if (strokes.length === 0) return;
+        strokes = [];
+        saveState();
+        redrawCanvas();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+          const activeTag = document.activeElement ? document.activeElement.tagName : "";
+          if (activeTag !== "TEXTAREA" && activeTag !== "INPUT") {
+            e.preventDefault();
+            undoBtn.click();
+          }
+        }
+      });
+
+      // ---------- Print & Export PNG ----------
+      printBtn.addEventListener("click", () => {
+        window.print();
+      });
+
+      function wrapTextLines(targetCtx, text, maxWidth) {
+        const paragraphs = text.split(/\r?\n/);
+        const lines = [];
+        for (const para of paragraphs) {
+          if (para === "") {
+            lines.push("");
+            continue;
+          }
+          const words = para.split(/\s+/);
+          let current = "";
+          for (const word of words) {
+            const test = current ? current + " " + word : word;
+            if (targetCtx.measureText(test).width <= maxWidth) {
+              current = test;
+            } else {
+              if (current) lines.push(current);
+              // Break overly long single word if needed
+              if (targetCtx.measureText(word).width > maxWidth) {
+                let chunk = "";
+                for (const ch of word) {
+                  if (targetCtx.measureText(chunk + ch).width <= maxWidth) {
+                    chunk += ch;
+                  } else {
+                    lines.push(chunk);
+                    chunk = ch;
+                  }
+                }
+                current = chunk;
+              } else {
+                current = word;
+              }
+            }
+          }
+          if (current) lines.push(current);
+        }
+        return lines;
+      }
+
+      function drawWrappedText(targetCtx, text, box, opts) {
+        if (!text.trim()) return;
+        targetCtx.save();
+        targetCtx.fillStyle = "#1f1914";
+        targetCtx.font = `${opts.weight || "400"} ${opts.fontSize}px "Segoe UI", system-ui, Arial, sans-serif`;
+        targetCtx.textBaseline = "top";
+        targetCtx.beginPath();
+        targetCtx.rect(box.x, box.y, box.w, box.h);
+        targetCtx.clip();
+
+        const padX = opts.padX || 8;
+        const padY = opts.padY || 6;
+        const lines = wrapTextLines(targetCtx, text, box.w - padX * 2);
+
+        if (opts.align === "center") {
+          targetCtx.textAlign = "center";
+          const centerX = box.x + box.w / 2;
+          lines.forEach((line, idx) => {
+            targetCtx.fillText(line, centerX, box.y + padY + idx * opts.lineHeight);
+          });
+        } else {
+          targetCtx.textAlign = "left";
+          lines.forEach((line, idx) => {
+            targetCtx.fillText(line, box.x + padX, box.y + padY + idx * opts.lineHeight);
+          });
+        }
+        targetCtx.restore();
+      }
+
+      function drawCoverImage(targetCtx, img, x, y, w, h, radius) {
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.roundRect(x, y, w, h, radius);
+        targetCtx.clip();
+
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const boxRatio = w / h;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (imgRatio > boxRatio) {
+          sw = img.naturalHeight * boxRatio;
+          sx = (img.naturalWidth - sw) / 2;
+        } else {
+          sh = img.naturalWidth / boxRatio;
+          sy = 0; // align top for portraits
+        }
+        targetCtx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        targetCtx.restore();
+      }
+
+      exportPngBtn.addEventListener("click", async () => {
+        const W = 1491;
+        const H = 1055;
+        const outCanvas = document.createElement("canvas");
+        outCanvas.width = W;
+        outCanvas.height = H;
+        const outCtx = outCanvas.getContext("2d");
+
+        try {
+          outCtx.drawImage(sheetBg, 0, 0, W, H);
+
+          // 1. Photo
+          if (photoDataUrl && charPreview.complete && charPreview.naturalWidth > 0) {
+            drawCoverImage(
+              outCtx,
+              charPreview,
+              W * 0.045,
+              H * 0.268,
+              W * 0.133,
+              H * 0.252,
+              12
+            );
+          }
+
+          // 2. Map dashed strokes
+          outCtx.drawImage(
+            canvas,
+            W * 0.51,
+            H * 0.253,
+            W * 0.463,
+            H * 0.294
+          );
+
+          // 3. Text fields
+          drawWrappedText(
+            outCtx,
+            fieldName.value,
+            { x: W * 0.232, y: H * 0.281, w: W * 0.244, h: H * 0.095 },
+            { fontSize: 23, lineHeight: 31, weight: "700", align: "center", padX: 12, padY: 16 }
+          );
+
+          drawWrappedText(
+            outCtx,
+            fieldTime.value,
+            { x: W * 0.289, y: H * 0.462, w: W * 0.187, h: H * 0.079 },
+            { fontSize: 22, lineHeight: 30, weight: "600", align: "center", padX: 10, padY: 16 }
+          );
+
+          drawWrappedText(
+            outCtx,
+            fieldImpression.value,
+            { x: W * 0.073, y: H * 0.671, w: W * 0.404, h: H * 0.21 },
+            { fontSize: 20, lineHeight: 42, weight: "400", align: "left", padX: 8, padY: 8 }
+          );
+
+          drawWrappedText(
+            outCtx,
+            fieldAchievement.value,
+            { x: W * 0.529, y: H * 0.695, w: W * 0.426, h: H * 0.176 },
+            { fontSize: 20, lineHeight: 32, weight: "400", align: "left", padX: 10, padY: 8 }
+          );
+
+          const dataUrl = outCanvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = dataUrl;
+          a.download = "phieu-hoc-tap-phat-kien-dia-li.png";
+          a.click();
+          showToast("Đã tải ảnh phiếu học tập!");
+        } catch (err) {
+          // file:// origin taints canvas in some browsers; fallback gracefully
+          showToast("Trình duyệt chặn xuất PNG khi mở trực tiếp từ file. Hãy dùng nút 'In / Lưu PDF' nhé!");
+        }
+      });
+
+      // ---------- Publish / Share for GitHub Pages ----------
+      function closePublishModal() {
+        publishModal.classList.remove("open");
+      }
+
+      publishBtn.addEventListener("click", () => {
+        publishModal.classList.add("open");
+      });
+
+      publishCloseBtn.addEventListener("click", closePublishModal);
+
+      publishModal.addEventListener("click", (e) => {
+        if (e.target === publishModal) closePublishModal();
+      });
+
+      downloadPresetBtn.addEventListener("click", () => {
+        const presetPayload = {
+          savedAt: Date.now(),
+          readOnly: optReadonly.checked,
+          ...collectCurrentData(true),
+        };
+        const fileContent =
+          "// Dữ liệu phiếu học tập đã lưu để hiển thị trên GitHub Pages\n" +
+          "window.WORKSHEET_PRESET = " +
+          JSON.stringify(presetPayload, null, 2) +
+          ";\n";
+
+        const blob = new Blob([fileContent], { type: "application/javascript;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "preset.js";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        closePublishModal();
+        showToast("Đã tải preset.js! Hãy chép vào cùng thư mục với index.html rồi up lên GitHub Pages.");
+      });
+
+      copyShareLinkBtn.addEventListener("click", async () => {
+        const includeSmallPhoto = photoDataUrl && photoDataUrl.length <= 24000;
+        const sharePayload = {
+          readOnly: optReadonly.checked,
+          ...collectCurrentData(includeSmallPhoto),
+        };
+        const hash = "#data=" + encodeSharePayload(sharePayload);
+        const baseUrl = window.location.href.split("#")[0];
+        const fullUrl = baseUrl + hash;
+
+        try {
+          await navigator.clipboard.writeText(fullUrl);
+          closePublishModal();
+          if (photoDataUrl && !includeSmallPhoto) {
+            showToast("Đã sao chép link (ảnh tải lên quá lớn nên không kèm trong link; hãy dùng preset.js nếu cần cả ảnh).");
+          } else {
+            showToast("Đã sao chép link chia sẻ!");
+          }
+        } catch (err) {
+          window.location.hash = hash;
+          closePublishModal();
+          showToast("Đã gắn dữ liệu vào thanh địa chỉ! Hãy copy URL trên trình duyệt để chia sẻ.");
+        }
+      });
+
+      // ---------- Reset All ----------
+      resetAllBtn.addEventListener("click", () => {
+        const hasAny =
+          photoDataUrl ||
+          fieldName.value.trim() ||
+          fieldTime.value.trim() ||
+          fieldImpression.value.trim() ||
+          fieldAchievement.value.trim() ||
+          strokes.length > 0;
+        if (!hasAny) return;
+        if (!confirm("Bạn có chắc muốn xóa toàn bộ nội dung để làm lại phiếu mới không?")) {
+          return;
+        }
+        charFileInput.value = "";
+        setPhoto("", false);
+        fieldName.value = "";
+        fieldTime.value = "";
+        fieldImpression.value = "";
+        fieldAchievement.value = "";
+        strokes = [];
+        redrawCanvas();
+        localStorage.removeItem(STORAGE_KEY);
+        showToast("Đã làm mới phiếu học tập.");
+      });
+
+      // Init
+      if (window.PIC_DATA_URL) {
+        sheetBg.src = window.PIC_DATA_URL;
+      }
+      loadState();
+      redrawCanvas();
+    })();
+  </script>
+</body>
+</html>
