@@ -221,18 +221,16 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-      border: 2px dashed rgba(139, 90, 43, 0.3);
-      background: rgba(255, 250, 240, 0.25);
+      transition: background-color 0.15s ease;
+      border: none;
+      background: transparent;
     }
 
     .photo-zone.drag-over {
-      border-color: var(--accent);
       background: rgba(29, 78, 137, 0.12);
     }
 
     .photo-zone.has-image {
-      border-color: transparent;
       background: transparent;
     }
 
@@ -335,14 +333,14 @@
     .field-input {
       position: absolute;
       background: transparent;
-      border: 1.5px solid transparent;
+      border: none;
       border-radius: 8px;
       resize: none;
       outline: none;
       font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
       color: #1f1914;
       user-select: text;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease;
       overflow-y: auto;
     }
 
@@ -351,14 +349,9 @@
       font-style: italic;
     }
 
-    .field-input:hover {
-      background: rgba(255, 255, 255, 0.28);
-      border-color: rgba(155, 107, 50, 0.3);
-    }
-
+    .field-input:hover,
     .field-input:focus {
-      background: rgba(255, 255, 255, 0.55);
-      border-color: rgba(29, 78, 137, 0.65);
+      background: transparent;
     }
 
     /* Tên cuộc phát kiến */
