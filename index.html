@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phiếu Học Tập - Các Cuộc Phát Kiến Địa Lí (Lịch sử lớp 7)</title>
+  <title>anh yêu miah lắmm</title>
+  <link rel="icon" href="hellokitty.png">
   <style>
     :root {
       --bg-page: #f4efe6;
@@ -637,6 +639,7 @@
     }
   </style>
 </head>
+
 <body>
   <!-- Toolbar -->
   <div class="toolbar no-print" role="toolbar" aria-label="Công cụ phiếu học tập">
@@ -656,10 +659,14 @@
 
       <div class="divider"></div>
 
-      <button type="button" class="color-dot active" data-color="#d92d20" style="background:#d92d20" title="Màu đỏ"></button>
-      <button type="button" class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8" title="Màu xanh dương"></button>
-      <button type="button" class="color-dot" data-color="#15803d" style="background:#15803d" title="Màu xanh lá"></button>
-      <button type="button" class="color-dot" data-color="#4a2511" style="background:#4a2511" title="Màu nâu đậm"></button>
+      <button type="button" class="color-dot active" data-color="#d92d20" style="background:#d92d20"
+        title="Màu đỏ"></button>
+      <button type="button" class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8"
+        title="Màu xanh dương"></button>
+      <button type="button" class="color-dot" data-color="#15803d" style="background:#15803d"
+        title="Màu xanh lá"></button>
+      <button type="button" class="color-dot" data-color="#4a2511" style="background:#4a2511"
+        title="Màu nâu đậm"></button>
 
       <select id="stroke-width" class="size-select" title="Độ dày nét đứt">
         <option value="4">Nét mảnh</option>
@@ -676,7 +683,8 @@
     </div>
 
     <div class="toolbar-group">
-      <button type="button" class="btn edit-only" id="publish-btn" title="Lưu nét vẽ & nội dung để đăng lên GitHub Pages cho người khác xem">
+      <button type="button" class="btn edit-only" id="publish-btn"
+        title="Lưu nét vẽ & nội dung để đăng lên GitHub Pages cho người khác xem">
         🌐 Lưu lên Web
       </button>
       <button type="button" class="btn btn-primary" id="export-png-btn" title="Tải phiếu học tập thành ảnh PNG">
@@ -685,7 +693,8 @@
       <button type="button" class="btn" id="print-btn" title="In phiếu hoặc lưu dưới dạng PDF">
         🖨️ In / Lưu PDF
       </button>
-      <button type="button" class="btn btn-danger edit-only" id="reset-all-btn" title="Xóa hết nội dung để làm phiếu mới">
+      <button type="button" class="btn btn-danger edit-only" id="reset-all-btn"
+        title="Xóa hết nội dung để làm phiếu mới">
         🗑️ Làm lại
       </button>
     </div>
@@ -694,7 +703,8 @@
   <!-- Interactive Worksheet -->
   <main class="sheet-stage">
     <div class="sheet-wrapper" id="sheet-wrapper">
-      <img src="pic.jpg" alt="Phiếu học tập: Các cuộc phát kiến địa lí - Lịch sử lớp 7" class="sheet-bg" id="sheet-bg" draggable="false" />
+      <img src="pic.jpg" alt="Phiếu học tập: Các cuộc phát kiến địa lí - Lịch sử lớp 7" class="sheet-bg" id="sheet-bg"
+        draggable="false" />
 
       <!-- 1. Upload Character Photo -->
       <div class="photo-zone" id="photo-zone">
@@ -715,20 +725,12 @@
       </div>
 
       <!-- 2. Tên cuộc phát kiến -->
-      <textarea
-        id="field-name"
-        class="field-input field-name"
-        placeholder="Nhập tên cuộc phát kiến..."
-        aria-label="Tên cuộc phát kiến"
-      ></textarea>
+      <textarea id="field-name" class="field-input field-name" placeholder="Nhập tên cuộc phát kiến..."
+        aria-label="Tên cuộc phát kiến"></textarea>
 
       <!-- 3. Thời gian -->
-      <textarea
-        id="field-time"
-        class="field-input field-time"
-        placeholder="Nhập thời gian..."
-        aria-label="Thời gian"
-      ></textarea>
+      <textarea id="field-time" class="field-input field-time" placeholder="Nhập thời gian..."
+        aria-label="Thời gian"></textarea>
 
       <!-- 4. Hành trình (Dashed Line Drawing Canvas) -->
       <div class="map-zone" id="map-zone">
@@ -737,31 +739,26 @@
       </div>
 
       <!-- 5. Ấn tượng của em về cuộc phát kiến -->
-      <textarea
-        id="field-impression"
-        class="field-input field-impression"
+      <textarea id="field-impression" class="field-input field-impression"
         placeholder="Viết ấn tượng của em về cuộc phát kiến..."
-        aria-label="Ấn tượng của em về cuộc phát kiến"
-      ></textarea>
+        aria-label="Ấn tượng của em về cuộc phát kiến"></textarea>
 
       <!-- 6. Thành tựu -->
-      <textarea
-        id="field-achievement"
-        class="field-input field-achievement"
-        placeholder="Nhập các thành tựu nổi bật..."
-        aria-label="Thành tựu"
-      ></textarea>
+      <textarea id="field-achievement" class="field-input field-achievement" placeholder="Nhập các thành tựu nổi bật..."
+        aria-label="Thành tựu"></textarea>
     </div>
   </main>
 
   <div class="status-note no-print">
-    Bài làm được tự động lưu trên trình duyệt. Khi hoàn thành, em có thể bấm <strong>Tải ảnh PNG</strong> hoặc <strong>In / Lưu PDF</strong> để nộp bài.
+    Bài làm được tự động lưu trên trình duyệt. Khi hoàn thành, em có thể bấm <strong>Tải ảnh PNG</strong> hoặc
+    <strong>In / Lưu PDF</strong> để nộp bài.
   </div>
 
   <div class="toast no-print" id="toast"></div>
 
   <!-- Publish / Share Modal -->
-  <div class="modal-backdrop no-print" id="publish-modal" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
+  <div class="modal-backdrop no-print" id="publish-modal" role="dialog" aria-modal="true"
+    aria-labelledby="publish-modal-title">
     <div class="modal-card">
       <div class="modal-header">
         <h2 class="modal-title" id="publish-modal-title">Lưu nét vẽ &amp; nội dung lên GitHub Pages</h2>
@@ -776,7 +773,8 @@
       <div class="modal-box">
         <div><strong>Cách 1 (Khuyên dùng): Tải file <code>preset.js</code></strong></div>
         <div>
-          Lưu toàn bộ nét vẽ hành trình, chữ viết và ảnh nhân vật. Sau khi tải về, bạn đặt file <code>preset.js</code> vào cùng thư mục với <code>index.html</code> (ghi đè file cũ) rồi đẩy lên GitHub Pages.
+          Lưu toàn bộ nét vẽ hành trình, chữ viết và ảnh nhân vật. Sau khi tải về, bạn đặt file <code>preset.js</code>
+          vào cùng thư mục với <code>index.html</code> (ghi đè file cũ) rồi đẩy lên GitHub Pages.
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-primary" id="download-preset-btn">💾 Tải file preset.js</button>
@@ -786,7 +784,8 @@
       <div class="modal-box">
         <div><strong>Cách 2: Tạo link chia sẻ trực tiếp</strong></div>
         <div>
-          Khi đã đưa trang lên GitHub Pages, bấm nút dưới để sao chép đường link có đính kèm sẵn nét vẽ và chữ viết (không bao gồm ảnh tải lên nếu ảnh quá nặng).
+          Khi đã đưa trang lên GitHub Pages, bấm nút dưới để sao chép đường link có đính kèm sẵn nét vẽ và chữ viết
+          (không bao gồm ảnh tải lên nếu ảnh quá nặng).
         </div>
         <div class="modal-actions">
           <button type="button" class="btn" id="copy-share-link-btn">🔗 Sao chép link chia sẻ</button>
@@ -1492,4 +1491,5 @@
     })();
   </script>
 </body>
+
 </html>
